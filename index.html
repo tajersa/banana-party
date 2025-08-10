@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banana Party</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #ffffff; /* خلفية بيضاء نقية */
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .logo {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 40px;
+            object-fit: contain;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .social-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transform: translateY(0);
+            opacity: 0;
+            animation: buttonShow 0.5s ease-out forwards;
+            animation-delay: calc(var(--order) * 0.1s + 0.5s);
+        }
+        
+        @keyframes buttonShow {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .social-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+        
+        .social-button i {
+            margin-left: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .snapchat {
+            background-color: #FFFC00;
+            color: #000;
+        }
+        
+        .instagram {
+            background: linear-gradient(45deg, #405DE6, #833AB4);
+            color: white;
+        }
+        
+        .tiktok {
+            background: linear-gradient(45deg, #000000, #25F4EE);
+            color: white;
+        }
+        
+        .whatsapp {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .floating-bananas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .banana {
+            position: absolute;
+            font-size: 2rem;
+            opacity: 0.15;
+            animation: float 25s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.15;
+            }
+            90% {
+                opacity: 0.15;
+            }
+            100% {
+                transform: translate(100vw, 100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @media (max-width: 600px) {
+            .logo {
+                width: 150px;
+                height: 150px;
+                margin-bottom: 30px;
+            }
+            
+            .social-buttons {
+                grid-template-columns: 1fr;
+            }
+            
+            .social-button {
+                padding: 12px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- موز عائم في الخلفية فقط -->
+    <div class="floating-bananas" id="bananas-container"></div>
+    
+    <div class="container">
+        <img src="https://i.ibb.co/ZpyPGt9x/BANANA-3.png" alt="Banana Party Logo" class="logo">
+        
+        <div class="social-buttons">
+            <a href="snapchat://add/iItshuN5" onclick="return openAppOrWebsite('snapchat://add/iItshuN5', 'https://t.snapchat.com/iItshuN5')" 
+               class="social-button snapchat" style="--order: 1">
+                <span>سناب شات</span>
+                <i class="fab fa-snapchat-ghost"></i>
+            </a>
+            
+            <a href="instagram://user?username=banana.party25" onclick="return openAppOrWebsite('instagram://user?username=banana.party25', 'https://www.instagram.com/banana.party25?igsh=ZHNpeWhyYXR1NnJu')" 
+               class="social-button instagram" style="--order: 2">
+                <span>إنستجرام</span>
+                <i class="fab fa-instagram"></i>
+            </a>
+            
+            <a href="tiktok://@banana.party25" onclick="return openAppOrWebsite('tiktok://@banana.party25', 'https://www.tiktok.com/@banana.party25?_t=ZS-8ykZAc0vHt4&_r=1')" 
+               class="social-button tiktok" style="--order: 3">
+                <span>تيك توك</span>
+                <i class="fab fa-tiktok"></i>
+            </a>
+            
+            <a href="https://api.whatsapp.com/send?phone=966563974711" target="_blank" 
+               class="social-button whatsapp" style="--order: 4">
+                <span>واتساب</span>
+                <i class="fab fa-whatsapp"></i>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // إنشاء موز عائم عشوائي
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.getElementById('bananas-container');
+            for (let i = 0; i < 25; i++) { // زيادة عدد قطع الموز
+                const banana = document.createElement('div');
+                banana.className = 'banana';
+                banana.innerHTML = '🍌';
+                banana.style.left = Math.random() * 100 + 'vw';
+                banana.style.top = Math.random() * 100 + 'vh';
+                banana.style.animationDelay = Math.random() * 25 + 's';
+                banana.style.animationDuration = (Math.random() * 15 + 25) + 's';
+                banana.style.transform = `rotate(${Math.random() * 360}deg) scale(${Math.random() * 0.8 + 0.8})`;
+                container.appendChild(banana);
+            }
+        });
+
+        // فتح التطبيق أو الموقع كبديل
+        function openAppOrWebsite(appUrl, webUrl) {
+            const startTime = Date.now();
+            window.location = appUrl;
+            
+            setTimeout(function() {
+                if (Date.now() - startTime < 2000) {
+                    window.open(webUrl, '_blank');
+                }
+            }, 500);
+            
+            return false;
+        }
+    </script>
+</body>
+</html>
